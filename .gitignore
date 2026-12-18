@@ -22,5 +22,3 @@ financial_data.json
 .vscode/
 .DS_Store
 Thumbs.db
-
-add_custom_det.py
