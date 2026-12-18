@@ -55,7 +55,7 @@ their JSON input/output files.
    python test_consent.py
    ```
 
-   The sample uses `9999999999@finvu` as its VUA. Replace that value in
+   The sample uses `9999999999@dashboard-aa-preprod` as its VUA. Replace that value in
    `test_consent.py` with the VUA associated with your sandbox test account if
    needed. Complete the customer approval step using the returned consent URL.
    The response is saved to `consent_response.json`.
