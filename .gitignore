@@ -18,6 +18,7 @@ consent_response.json
 consent_status.json
 session_response.json
 financial_data.json
+setu_webhooks.jsonl
 
 .vscode/
 .DS_Store

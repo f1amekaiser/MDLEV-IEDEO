@@ -1,8 +1,28 @@
-# Setu Financial Data Flow Sample
+# Setu Account Aggregator Data Flow Sample
 
-Small Python scripts for trying the Setu account-availability, consent, and
-financial-information (FI) data APIs. The API calls use the Setu sandbox; use
-sandbox credentials and test data only.
+This repository contains small Python samples for exercising Setu Account
+Aggregator APIs: access-token generation, account availability, consent, FI
+data-fetch sessions, and webhook notifications.
+
+The scripts use the Setu production endpoint for access-token generation and
+the Setu FI sandbox endpoints for account, consent, and FI data operations.
+Use sandbox credentials and approved test data only.
+
+## Project status
+
+The complete sample flow is implemented:
+
+| Script | Purpose |
+| --- | --- |
+| `get_token.py` | Generate a client-credentials access token |
+| `test.py` | Check account availability for a mobile number |
+| `test_consent.py` | Create a consent and print its approval URL |
+| `consent_check.py` | Read a consent ID and check its status |
+| `fetch_data.py` | Create or poll an FI data-fetch session |
+| `callback.py` | Run a FastAPI webhook listener and log notifications |
+
+These scripts are interactive command-line examples. There is no test suite or
+packaged application entry point yet.
 
 ## Requirements
 
@@ -21,7 +41,7 @@ py -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file in the project directory with your credentials:
+Create a `.env` file in the project directory:
 
 ```dotenv
 SETU_CLIENT_ID=your_client_id
@@ -30,17 +50,28 @@ SETU_ACCESS_TOKEN=your_access_token
 SETU_PRODUCT_INSTANCE_ID=your_product_instance_id
 ```
 
-Keep `.env` private; it is ignored by Git. Run `python get_token.py` to request
-an access token with the client ID and secret, then copy the returned
-`access_token` into `SETU_ACCESS_TOKEN` in `.env`. The token script does not
-write credentials to the file.
+Run `python get_token.py` to request an access token with the client ID and
+secret. Copy a returned `access_token` into `SETU_ACCESS_TOKEN` manually; the
+script does not update `.env`.
 
-## Sample flow
+Keep `.env` private. The file and generated API JSON responses are ignored by
+Git.
+
+## Run the sample flow
 
 Run each command from the project directory so the scripts can find `.env` and
 their JSON input/output files.
 
-1. **Check account availability** (optional):
+1. **Get an access token**
+
+   ```powershell
+   python get_token.py
+   ```
+
+   This calls `https://orgservice-prod.setu.co/v1/users/login` and prints the
+   response.
+
+2. **Check account availability** (optional)
 
    ```powershell
    python test.py
@@ -49,18 +80,19 @@ their JSON input/output files.
    Enter a sandbox mobile number. The response is saved to
    `account_availability.json`.
 
-2. **Create a consent request**:
+3. **Create a consent request**
 
    ```powershell
    python test_consent.py
    ```
 
-   The sample uses `9999999999@dashboard-aa-preprod` as its VUA. Replace that value in
-   `test_consent.py` with the VUA associated with your sandbox test account if
-   needed. Complete the customer approval step using the returned consent URL.
-   The response is saved to `consent_response.json`.
+   The sample uses `9999999999@dashboard-aa-preprod` as its VUA and has a fixed
+   data range in `test_consent.py`. Replace both with values appropriate for
+   your sandbox account when needed. Complete the customer approval step using
+   the returned consent URL. The response is saved to
+   `consent_response.json`.
 
-3. **Check the consent state**:
+4. **Check the consent state**
 
    ```powershell
    python consent_check.py
@@ -69,39 +101,65 @@ their JSON input/output files.
    This saves the latest response to `consent_status.json`. Continue only when
    the consent status is `ACTIVE`.
 
-4. **Create an FI data-fetch session**:
+5. **Create an FI data-fetch session**
 
    ```powershell
    python fetch_data.py
    ```
 
-   Select `1`. A successful response is saved to `session_response.json`.
+   Select `1`. The data range comes from the consent response. A successful
+   `201` response is saved to `session_response.json`.
 
-5. **Check the session and retrieve data**:
+6. **Check the session and retrieve data**
 
    Run `python fetch_data.py` again and select `2`. If the session is still
    `PENDING`, run this step again later. A `COMPLETED` or `PARTIAL` response is
    saved to `financial_data.json`.
 
-`consent_check.py` and `fetch_data.py` use the same sandbox API base URL as the
-account-availability and consent scripts. Do not mix sandbox data with UAT or
-production credentials.
+`consent_check.py` and `fetch_data.py` use the same `https://fiu-sandbox.setu.co`
+base URL as the account-availability and consent scripts. Do not mix sandbox
+data with UAT or production credentials.
 
-## Optional callback listener
+## Webhook listener
 
 To run the local callback example:
+
+```powershell
+python callback.py
+```
+
+Or use Uvicorn for reload mode:
 
 ```powershell
 uvicorn callback:app --reload --host 127.0.0.1 --port 8000
 ```
 
-It exposes `GET /` and `POST /setu-callback` on your machine. Configure a
-provider callback URL separately if you want Setu to send notifications; this
-local address is not automatically registered with Setu.
+The listener exposes:
+
+- `GET /` - returns a running-status response.
+- `POST /` - accepts Setu consent and FI-session notifications, prints a
+  summary, and appends the complete payload to `setu_webhooks.jsonl`.
+
+The local server does not automatically register or receive remote callbacks.
+Configure and expose a public callback URL separately.
+
+## Generated files
+
+| File | Produced by |
+| --- | --- |
+| `account_availability.json` | `test.py` |
+| `consent_response.json` | `test_consent.py` |
+| `consent_status.json` | `consent_check.py` |
+| `session_response.json` | `fetch_data.py`, create-session option |
+| `financial_data.json` | `fetch_data.py`, when the session is completed or partial |
+| `setu_webhooks.jsonl` | `callback.py` |
+
+These files can contain provider and personally identifiable test data. They
+are excluded from Git and should not be committed.
 
 ## Notes
 
-- The scripts make real HTTP requests to provider endpoints. Use sandbox
-  credentials and provider-approved test identifiers only.
-- Generated API response JSON files and local credentials are excluded by
-  `.gitignore`.
+- The scripts make real HTTP requests. Use sandbox credentials and
+  provider-approved test identifiers only.
+- The repository does not contain automated tests or CI configuration.
+- Credentials and generated response files are ignored by `.gitignore`.
