@@ -22,3 +22,8 @@ financial_data.json
 .vscode/
 .DS_Store
 Thumbs.db
+*.ptau
+*.zkey
+*.r1cs
+*.sym
+crypto_zk/income_threshold_js/
