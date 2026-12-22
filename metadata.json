@@ -1,0 +1,6 @@
+{
+  "name": "MDLEV Suitability Workbench",
+  "description": "Suitability analysis and financial data analysis workbench for Elamaran's module in the Minimal-Disclosure Loan Eligibility Verification (MDLEV) project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

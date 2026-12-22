@@ -1,0 +1,162 @@
+{
+  "id": "SYNTH-REG-SAL",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1001",
+          "maskedAccNumber": "XXXXXX1001",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "88500.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "S1-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "50000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "65000.00",
+                "reference": "SYN-SAL-SEP"
+              },
+              {
+                "txnId": "S1-02",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "2000.00",
+                "transactionTimestamp": "2026-09-05T10:00:00Z",
+                "valueDate": "2026-09-05",
+                "narration": "UPI/AMAZON REFUND ORDER 111",
+                "currentBalance": "67000.00",
+                "reference": "SYN-REF-01"
+              },
+              {
+                "txnId": "S1-03",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "12000.00",
+                "transactionTimestamp": "2026-09-10T10:00:00Z",
+                "valueDate": "2026-09-10",
+                "narration": "NACH/HOME LOAN EMI/SYNTH HFC",
+                "currentBalance": "55000.00",
+                "reference": "SYN-EMI-SEP"
+              },
+              {
+                "txnId": "S1-04",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "18000.00",
+                "transactionTimestamp": "2026-09-20T10:00:00Z",
+                "valueDate": "2026-09-20",
+                "narration": "UPI/RENT AND UTILITIES",
+                "currentBalance": "37000.00",
+                "reference": "SYN-EXP-SEP"
+              },
+              {
+                "txnId": "S1-05",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "50000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "87000.00",
+                "reference": "SYN-SAL-OCT"
+              },
+              {
+                "txnId": "S1-06",
+                "action": "CREDIT",
+                "type": "UPI",
+                "amount": "500.00",
+                "transactionTimestamp": "2026-10-08T10:00:00Z",
+                "valueDate": "2026-10-08",
+                "narration": "UPI/CASHBACK REWARD",
+                "currentBalance": "87500.00",
+                "reference": "SYN-CB-01"
+              },
+              {
+                "txnId": "S1-07",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "12000.00",
+                "transactionTimestamp": "2026-10-10T10:00:00Z",
+                "valueDate": "2026-10-10",
+                "narration": "NACH/HOME LOAN EMI/SYNTH HFC",
+                "currentBalance": "75500.00",
+                "reference": "SYN-EMI-OCT"
+              },
+              {
+                "txnId": "S1-08",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "20000.00",
+                "transactionTimestamp": "2026-10-22T10:00:00Z",
+                "valueDate": "2026-10-22",
+                "narration": "UPI/GROCERIES AND LIVING",
+                "currentBalance": "55500.00",
+                "reference": "SYN-EXP-OCT"
+              },
+              {
+                "txnId": "S1-09",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "50000.00",
+                "transactionTimestamp": "2026-11-01T10:00:00Z",
+                "valueDate": "2026-11-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "105500.00",
+                "reference": "SYN-SAL-NOV"
+              },
+              {
+                "txnId": "S1-10",
+                "action": "CREDIT",
+                "type": "IMPS",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-11-04T10:00:00Z",
+                "valueDate": "2026-11-04",
+                "narration": "IMPS/SELF TRANSFER OWN ACCOUNT",
+                "currentBalance": "115500.00",
+                "reference": "SYN-SELF-01"
+              },
+              {
+                "txnId": "S1-11",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "12000.00",
+                "transactionTimestamp": "2026-11-10T10:00:00Z",
+                "valueDate": "2026-11-10",
+                "narration": "NACH/HOME LOAN EMI/SYNTH HFC",
+                "currentBalance": "103500.00",
+                "reference": "SYN-EMI-NOV"
+              },
+              {
+                "txnId": "S1-12",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "15000.00",
+                "transactionTimestamp": "2026-11-25T10:00:00Z",
+                "valueDate": "2026-11-25",
+                "narration": "UPI/HOUSEHOLD EXPENSES",
+                "currentBalance": "88500.00",
+                "reference": "SYN-EXP-NOV"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

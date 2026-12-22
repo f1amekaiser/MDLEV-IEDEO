@@ -1,0 +1,120 @@
+{
+  "id": "SYNTH-HIGH-EMI",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1003",
+          "maskedAccNumber": "XXXXXX1003",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "58000.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "S3-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "NEFT/SALARY/SYNTH TECH",
+                "currentBalance": "50000.00"
+              },
+              {
+                "txnId": "S3-02",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "15000.00",
+                "transactionTimestamp": "2026-09-05T10:00:00Z",
+                "valueDate": "2026-09-05",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "35000.00"
+              },
+              {
+                "txnId": "S3-03",
+                "action": "DEBIT",
+                "type": "ECS",
+                "amount": "9000.00",
+                "transactionTimestamp": "2026-09-07T10:00:00Z",
+                "valueDate": "2026-09-07",
+                "narration": "ECS/CAR LOAN EMI",
+                "currentBalance": "26000.00"
+              },
+              {
+                "txnId": "S3-04",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "NEFT/SALARY/SYNTH TECH",
+                "currentBalance": "66000.00"
+              },
+              {
+                "txnId": "S3-05",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "15000.00",
+                "transactionTimestamp": "2026-10-05T10:00:00Z",
+                "valueDate": "2026-10-05",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "51000.00"
+              },
+              {
+                "txnId": "S3-06",
+                "action": "DEBIT",
+                "type": "ECS",
+                "amount": "9000.00",
+                "transactionTimestamp": "2026-10-07T10:00:00Z",
+                "valueDate": "2026-10-07",
+                "narration": "ECS/CAR LOAN EMI",
+                "currentBalance": "42000.00"
+              },
+              {
+                "txnId": "S3-07",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-11-01T10:00:00Z",
+                "valueDate": "2026-11-01",
+                "narration": "NEFT/SALARY/SYNTH TECH",
+                "currentBalance": "82000.00"
+              },
+              {
+                "txnId": "S3-08",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "15000.00",
+                "transactionTimestamp": "2026-11-05T10:00:00Z",
+                "valueDate": "2026-11-05",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "67000.00"
+              },
+              {
+                "txnId": "S3-09",
+                "action": "DEBIT",
+                "type": "ECS",
+                "amount": "9000.00",
+                "transactionTimestamp": "2026-11-07T10:00:00Z",
+                "valueDate": "2026-11-07",
+                "narration": "ECS/CAR LOAN EMI",
+                "currentBalance": "58000.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
