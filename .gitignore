@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 node_modules/
 build/
 dist/
@@ -6,3 +7,30 @@ coverage/
 *.log
 .env*
 !.env.example
+=======
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+env/
+ENV/
+
+.env
+.env.*
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+account_availability.json
+consent_response.json
+consent_status.json
+session_response.json
+financial_data.json
+setu_webhooks.jsonl
+
+.vscode/
+.DS_Store
+Thumbs.db
+>>>>>>> 26d33957d5d144dd5d7bbc2d69c037901cfaf3fc
