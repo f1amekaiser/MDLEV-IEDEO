@@ -1,0 +1,10 @@
+{
+  "claims": {
+    "income_above_30k": true,
+    "emi_ratio_under_40": true,
+    "zero_bounces": true,
+    "min_balance_above_10k": true
+  },
+  "signature_b64": "T809w2H2+AkBfD09DmcEZuw7jdlcb1vIfXrhAPc7ZGvHW6h/momw+Fwho/pKchuqMq3OSUiIL/nIP8MWZsQkDQ==",
+  "public_key_b64": "IhbdUG+xiJ8EU+x+gIrI25ObmYr6B7s9Upjw6r5TMrE="
+}

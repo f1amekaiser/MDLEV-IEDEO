@@ -48,3 +48,10 @@ demo-credential.json
 *.sqlite3*
 *.pub
 /runtime/
+
+# ZK build artifacts
+*.ptau
+*.zkey
+*.r1cs
+*.sym
+crypto_zk/income_threshold_js/

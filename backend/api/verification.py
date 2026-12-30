@@ -40,9 +40,27 @@ def verify_attestation(credential: dict, application: str, policy: str):
 
 @router.post("/verify/zk")
 def threshold(credential: dict, application: str, policy: str):
+    import subprocess
     if not verify_signed_attestation(credential, application) or credential["policy"] != policy:
         raise HTTPException(400, "Invalid credential")
     demo = credential["threshold_demo"]
     claim = credential["claims"].get(demo["predicate"])
-    return {**demo, "consistent": bool(claim and demo["result"] == claim["result"]),
-            "cryptographic_proof": False}
+    consistent = bool(claim and demo["result"] == claim["result"])
+
+    zk_dir = Path(__file__).resolve().parents[2] / "crypto_zk"
+    vkey, pub, proof = zk_dir / "verification_key.json", zk_dir / "public.json", zk_dir / "proof.json"
+    if vkey.exists() and pub.exists() and proof.exists():
+        res = subprocess.run(
+            ["snarkjs", "groth16", "verify", str(vkey), str(pub), str(proof)],
+            capture_output=True, text=True
+        )
+        zk_valid = res.returncode == 0 and "OK!" in res.stdout
+        return {
+            **demo,
+            "consistent": consistent,
+            "cryptographic_proof": zk_valid,
+            "proof_system": "groth16",
+            "public_signals": json.loads(pub.read_text(encoding="utf8")),
+        }
+
+    return {**demo, "consistent": consistent, "cryptographic_proof": False}
