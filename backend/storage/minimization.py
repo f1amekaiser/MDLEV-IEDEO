@@ -16,7 +16,10 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
-from backend.storage.repository import DB as DEFAULT_AUDIT_LOG_FILE
+try:
+    from backend.storage.repository import DB as DEFAULT_AUDIT_LOG_FILE
+except ImportError:
+    DEFAULT_AUDIT_LOG_FILE = Path("runtime/audit.db")
 
 SHARED_METRIC_FIELDS: List[str] = [
     "average_monthly_income",

@@ -14,5 +14,6 @@ def evaluate(payload, rules, app, source, db, *, attest=True, target=None):
         result["attestation"] = credential
         result["attestation_verified"] = True
         audit(app, "attestation_issued", db, fields=list(credential["claims"]))
-    audit(app, "output_minimized", db)
+    from backend.storage.minimization import SHARED_METRIC_FIELDS, STRIPPED_RAW_FIELDS
+    audit(app, "output_minimized", db, fields_shared=SHARED_METRIC_FIELDS, fields_stripped=STRIPPED_RAW_FIELDS)
     return result
