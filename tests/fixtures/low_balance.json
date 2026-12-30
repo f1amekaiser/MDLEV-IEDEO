@@ -1,0 +1,90 @@
+{
+  "id": "SYNTH-LOW-BAL",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1005",
+          "maskedAccNumber": "XXXXXX1005",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "55250.50",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "S5-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "32000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "33000.00"
+              },
+              {
+                "txnId": "S5-02",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "31749.50",
+                "transactionTimestamp": "2026-09-15T10:00:00Z",
+                "valueDate": "2026-09-15",
+                "narration": "UPI/MEDICAL AND RENT PAYMENT",
+                "currentBalance": "1250.50"
+              },
+              {
+                "txnId": "S5-03",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "32000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "33250.50"
+              },
+              {
+                "txnId": "S5-04",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "5000.00",
+                "transactionTimestamp": "2026-10-12T10:00:00Z",
+                "valueDate": "2026-10-12",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "28250.50"
+              },
+              {
+                "txnId": "S5-05",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "32000.00",
+                "transactionTimestamp": "2026-11-01T10:00:00Z",
+                "valueDate": "2026-11-01",
+                "narration": "NEFT/SALARY/SYNTH CORP",
+                "currentBalance": "60250.50"
+              },
+              {
+                "txnId": "S5-06",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "5000.00",
+                "transactionTimestamp": "2026-11-12T10:00:00Z",
+                "valueDate": "2026-11-12",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "55250.50"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

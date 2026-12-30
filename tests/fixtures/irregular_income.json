@@ -1,0 +1,80 @@
+{
+  "id": "SYNTH-IRREG",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1002",
+          "maskedAccNumber": "XXXXXX1002",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "70000.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "S2-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "60000.00",
+                "transactionTimestamp": "2026-09-04T10:00:00Z",
+                "valueDate": "2026-09-04",
+                "narration": "NEFT/FREELANCE CONSULTING INVOICE 101",
+                "currentBalance": "72000.00"
+              },
+              {
+                "txnId": "S2-02",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-09-12T10:00:00Z",
+                "valueDate": "2026-09-12",
+                "narration": "UPI/OFFICE RENT",
+                "currentBalance": "62000.00"
+              },
+              {
+                "txnId": "S2-03",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "12000.00",
+                "transactionTimestamp": "2026-10-15T10:00:00Z",
+                "valueDate": "2026-10-15",
+                "narration": "UPI/HOUSEHOLD EXPENSES",
+                "currentBalance": "50000.00"
+              },
+              {
+                "txnId": "S2-04",
+                "action": "CREDIT",
+                "type": "UPI",
+                "amount": "5000.00",
+                "transactionTimestamp": "2026-10-19T10:00:00Z",
+                "valueDate": "2026-10-19",
+                "narration": "UPI/LOAN DISBURSEMENT REFUND",
+                "currentBalance": "55000.00"
+              },
+              {
+                "txnId": "S2-05",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "15000.00",
+                "transactionTimestamp": "2026-11-08T10:00:00Z",
+                "valueDate": "2026-11-08",
+                "narration": "NEFT/CONSULTING RETAINER PAYOUT",
+                "currentBalance": "70000.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

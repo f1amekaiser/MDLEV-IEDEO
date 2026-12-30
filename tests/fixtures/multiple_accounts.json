@@ -1,0 +1,132 @@
+{
+  "id": "SYNTH-MULTI-ACCT",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-BANK-A",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-2001",
+          "maskedAccNumber": "XXXXXX2001",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "80000.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "M1-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "NEFT/SALARY/SYNTH EMPLOYER",
+                "currentBalance": "48000.00"
+              },
+              {
+                "txnId": "M1-02",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "NEFT/SALARY/SYNTH EMPLOYER",
+                "currentBalance": "88000.00"
+              },
+              {
+                "txnId": "M1-03",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "8000.00",
+                "transactionTimestamp": "2026-10-20T10:00:00Z",
+                "valueDate": "2026-10-20",
+                "narration": "UPI/GROCERIES",
+                "currentBalance": "80000.00"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fipId": "SYNTH-BANK-B",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-2002",
+          "maskedAccNumber": "XXXXXX2002",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "3500.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "M2-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-09-05T10:00:00Z",
+                "valueDate": "2026-09-05",
+                "narration": "NEFT/RENTAL INCOME RECEIVED",
+                "currentBalance": "16000.00"
+              },
+              {
+                "txnId": "M2-02",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-09-10T10:00:00Z",
+                "valueDate": "2026-09-10",
+                "narration": "NACH/AUTO LOAN EMI",
+                "currentBalance": "6000.00"
+              },
+              {
+                "txnId": "M2-03",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-10-05T10:00:00Z",
+                "valueDate": "2026-10-05",
+                "narration": "NEFT/RENTAL INCOME RECEIVED",
+                "currentBalance": "16000.00"
+              },
+              {
+                "txnId": "M2-04",
+                "action": "DEBIT",
+                "type": "NACH",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-10-10T10:00:00Z",
+                "valueDate": "2026-10-10",
+                "narration": "NACH/AUTO LOAN EMI",
+                "currentBalance": "6000.00"
+              },
+              {
+                "txnId": "M2-05",
+                "action": "DEBIT",
+                "type": "UPI",
+                "amount": "2500.00",
+                "transactionTimestamp": "2026-10-12T10:00:00Z",
+                "valueDate": "2026-10-12",
+                "narration": "UPI/UTILITY BILL",
+                "currentBalance": "3500.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

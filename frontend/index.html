@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MDLEV • Lender desk</title>
+<link rel="stylesheet" href="/assets/css/lender.css">
+<header><nav><strong>◈ MDLEV</strong><a style="color:white" href="/apply">Borrower application &rarr;</a></nav></header>
+<main><h1>Verify eligibility claims</h1><p>Check a signed credential without requesting the borrower’s statement.</p>
+<article><div class="row"><div><small>APPLICATION</small><br><code id="ref">No credential loaded</code></div><button id="load">Load latest</button><button id="upload">Open credential</button><input id="file" type="file" hidden accept=".json"></div>
+<hr><div class="row"><label>Expected policy &nbsp;<select id="policy"><option value="standard_salaried">Standard salaried</option><option value="conservative_bank">Conservative bank</option><option value="flexible_micro">Flexible micro</option></select></label><button class="primary" id="verify">Verify signature</button></div></article>
+<div id="status" role="status">Loading signed credential…</div>
+<section id="results" hidden><div class="grid"><article><h2>Disclosed facts</h2><p>Amounts below are policy thresholds. Actual amounts stay private.</p><div id="facts"></div></article>
+<article><h2>Credential details</h2><small>Issuer and source</small><p id="source"></p><small>Expires</small><p id="expiry"></p><div id="demo"></div><hr><button id="tamper">Test a modified copy</button></article></div>
+<details open><summary>Disclosure comparison</summary><div class="grid"><div><h3>Full statement</h3><p>Would expose account identifiers, individual payment dates, descriptions, transaction amounts and balances.</p></div><div><h3>Current application</h3><p id="compare"></p></div></div></details>
+<details><summary>Audit history · UTC</summary><div id="events"></div></details></section></main>
+<script src="/assets/js/lender.js"></script></html>

@@ -1,0 +1,88 @@
+{
+  "id": "SYNTH-INVALID",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1010",
+          "maskedAccNumber": "XXXXXX1010",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "59000.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "I1-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "30000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "NEFT/SALARY/SYNTH CO",
+                "currentBalance": "35000.00"
+              },
+              {
+                "txnId": "BAD-DATE",
+                "action": "CREDIT",
+                "amount": "9000.00",
+                "transactionTimestamp": "not-a-date",
+                "narration": "SALARY"
+              },
+              {
+                "txnId": "BAD-AMT",
+                "action": "DEBIT",
+                "amount": "invalid",
+                "transactionTimestamp": "2026-09-05T10:00:00Z",
+                "narration": "EMI"
+              },
+              {
+                "txnId": "NEG-AMT",
+                "action": "DEBIT",
+                "amount": "-500.00",
+                "transactionTimestamp": "2026-09-06T10:00:00Z",
+                "narration": "TEST"
+              },
+              {
+                "txnId": "NO-TYPE",
+                "amount": "1200.00",
+                "transactionTimestamp": "2026-09-07T10:00:00Z",
+                "narration": "UNKNOWN"
+              },
+              "corrupted-string-entry",
+              {
+                "txnId": "I1-02",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "30000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "NEFT/SALARY/SYNTH CO",
+                "currentBalance": "65000.00"
+              },
+              {
+                "txnId": "I1-03",
+                "action": "DEBIT",
+                "type": "NEFT",
+                "amount": "6000.00",
+                "transactionTimestamp": "2026-10-10T10:00:00Z",
+                "valueDate": "2026-10-10",
+                "narration": "NACH/PERSONAL LOAN EMI",
+                "currentBalance": "59000.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

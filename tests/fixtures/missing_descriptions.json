@@ -1,0 +1,70 @@
+{
+  "id": "SYNTH-NO-DESC",
+  "status": "COMPLETED",
+  "fips": [
+    {
+      "fipId": "SYNTH-FIP-01",
+      "fipName": "Synthetic Test Bank",
+      "accounts": [
+        {
+          "linkRefNumber": "SYNTH-LINK-1006",
+          "maskedAccNumber": "XXXXXX1006",
+          "type": "SAVINGS",
+          "currency": "INR",
+          "summary": {
+            "type": "SAVINGS",
+            "currency": "INR",
+            "currentBalance": "65000.00",
+            "balanceDateTime": "2026-11-30T23:59:59Z"
+          },
+          "transactions": {
+            "startDate": "2026-09-01T00:00:00Z",
+            "endDate": "2026-11-30T23:59:59Z",
+            "transaction": [
+              {
+                "txnId": "S6-01",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-09-01T10:00:00Z",
+                "valueDate": "2026-09-01",
+                "narration": "",
+                "currentBalance": "45000.00"
+              },
+              {
+                "txnId": "S6-02",
+                "action": "DEBIT",
+                "type": "NEFT",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-09-10T10:00:00Z",
+                "valueDate": "2026-09-10",
+                "narration": "",
+                "currentBalance": "35000.00"
+              },
+              {
+                "txnId": "S6-03",
+                "action": "CREDIT",
+                "type": "NEFT",
+                "amount": "40000.00",
+                "transactionTimestamp": "2026-10-01T10:00:00Z",
+                "valueDate": "2026-10-01",
+                "narration": "",
+                "currentBalance": "75000.00"
+              },
+              {
+                "txnId": "S6-04",
+                "action": "DEBIT",
+                "type": "NEFT",
+                "amount": "10000.00",
+                "transactionTimestamp": "2026-10-10T10:00:00Z",
+                "valueDate": "2026-10-10",
+                "narration": "",
+                "currentBalance": "65000.00"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

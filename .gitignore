@@ -8,20 +8,48 @@ ENV/
 
 .env
 .env.*
+!.env.example
 
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
 account_availability.json
+account_availability.json.enc
 consent_response.json
+consent_response.json.enc
 consent_status.json
+consent_status.json.enc
 session_response.json
+session_response.json.enc
 financial_data.json
+financial_data.json.enc
+eligibility_analysis.json
+eligibility_analysis.json.enc
+data_minimization_log.jsonl
+setu_webhooks.jsonl
+setu_webhooks.jsonl.enc
+*.enc
+*.key
 
 .vscode/
 .DS_Store
 Thumbs.db
+
+.local-archive/
+frontend/node_modules/
+frontend/dist/
+
+mdlev.sqlite3*
+issuer.pub
+signed_attestation.json
+.issuer.enc
+demo-credential.json
+*.sqlite3*
+*.pub
+/runtime/
+
+# ZK build artifacts
 *.ptau
 *.zkey
 *.r1cs

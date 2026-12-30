@@ -1,0 +1,11 @@
+{
+  "profile_name": "standard_salaried",
+  "description": "Illustrative lender rule thresholds only. Configure per lender before use.",
+  "minimum_average_monthly_income": 25000,
+  "minimum_income_consistency": 65,
+  "maximum_emi_to_income_ratio": 40,
+  "emi_ratio_operator": "<",
+  "maximum_nsf_count": 2,
+  "minimum_account_balance": 5000,
+  "insufficient_data_policy": "INSUFFICIENT_DATA"
+}

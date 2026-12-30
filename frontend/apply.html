@@ -1,0 +1,17 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>MDLEV • Borrower</title>
+<link rel="stylesheet" href="/assets/css/borrower.css">
+<header><nav><strong>◈ MDLEV</strong><a href="/">Lender desk ↗</a></nav></header>
+<main><small>BORROWER · SETU SANDBOX</small><h1>Check your eligibility</h1><p>Share verified answers with the lender while keeping your statement private.</p>
+<section><aside><ol><li><span>1</span>Mobile</li><li><span>2</span>Account</li><li><span>3</span>Consent</li><li><span>4</span>Analysis</li><li><span>5</span>Share</li></ol><p>The encrypted statement cache expires in five minutes. We clear it as soon as processing finishes.</p></aside>
+<article>
+<form id="start"><h2>Find your account</h2><label>Sandbox mobile number<input id="mobile" inputmode="numeric" type="tel" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit Indian mobile number" autocomplete="off"></label>
+<label>Lender policy<select id="policy"><option value="standard_salaried">Standard salaried</option><option value="conservative_bank">Conservative bank</option><option value="flexible_micro">Flexible micro</option></select></label>
+<p>Use only a sandbox number. Setu will check which account aggregators are available.</p><button class="go">Find aggregators</button></form>
+<form id="select" hidden><h2>Choose an aggregator</h2><label>Available AA<select id="aa"></select></label><p>For Setu FIP 2, choose dashboard-aa-preprod if available. You’ll select the bank on Setu.</p><button class="go">Create consent request</button></form>
+<div id="approval" hidden><h2>Review consent on Setu</h2><p>Choose Setu FIP 2 and a test account. Enter your OTP and PIN only on the hosted approval page. After approval, return to this tab.</p><a class="go" id="approve" rel="noopener noreferrer" target="_blank">Open Setu approval ↗</a><button id="check">Check approval now</button></div>
+<div id="fetch" hidden><h2>Consent approved</h2><p>Fetching records and calculating your policy checks. Keep this page open.</p></div>
+<div id="ready" hidden><h2>Your credential is ready</h2><p id="summary"></p><p>The lender will see signed checks for income, regularity, EMI ratio, bounced payments and minimum balance. Checks with missing evidence show as insufficient data.</p><button class="go" id="share">Share and verify on lender desk →</button></div>
+<div id="failed" hidden><h2>Application stopped</h2></div>
+<p id="notice" role="status"></p><button class="link" id="retry" hidden>Retry status check</button><button class="link" id="again" hidden>Start over</button></article></section></main>
+<script src="/assets/js/borrower.js"></script></html>
