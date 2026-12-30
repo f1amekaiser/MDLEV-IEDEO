@@ -8,7 +8,8 @@ async function verify(test=false){
  reset('Checking issuer, signature, application, policy and expiry…');const seq=revision;
  try{
  const c=structuredClone(current);if(test)c.policy+='-changed';
- const params='?'+new URLSearchParams({application:current.application,policy:$('policy').value});
+ const selectedPolicy=$('policy').value==='__custom__'?($('customPolicy').value.trim()||'custom'):$('policy').value;
+ const params='?'+new URLSearchParams({application:current.application,policy:selectedPolicy});
  const post={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)};
  const v=await request('/verify/attestation'+params,post);if(seq!==revision)return;
  if(!v.valid)return reset(test?'Modified copy rejected. Verify the original to restore results.':'Verification failed. Check the signature, policy and expiry.','bad');
@@ -45,5 +46,5 @@ async function load(){
 }
 $('load').onclick=load;$('upload').onclick=()=>$('file').click();
 $('file').onchange=async e=>{try{const f=e.target.files[0];if(f.size>32768)throw Error('File too large');openCredential(JSON.parse(await f.text()))}catch{current=null;reset('Choose a signed credential JSON file.','bad')}};
-$('policy').onchange=()=>reset('Policy changed. Verify again.');$('verify').onclick=()=>verify();$('tamper').onclick=()=>verify(true);
+$('policy').onchange=()=>{if($('customPolicy'))$('customPolicy').hidden=$('policy').value!=='__custom__';reset('Policy changed. Verify again.');};$('verify').onclick=()=>verify();$('tamper').onclick=()=>verify(true);
 load()
