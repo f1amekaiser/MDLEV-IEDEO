@@ -1,4 +1,4 @@
-# MDLEV · Minimal-Disclosure Loan Eligibility Verification
+﻿# MDLEV · Minimal-Disclosure Loan Eligibility Verification
 
 MDLEV lets a borrower approve a Setu sandbox request and share signed answers to five lender questions. A lender can check the signature, application, policy and expiry without receiving a bank statement. Use sandbox accounts or synthetic fixtures only.
 
@@ -137,7 +137,3 @@ Tests use fixtures and mock Setu. Without the flag, integration tests requiring 
 | Provider says PENDING | Keep the borrower tab open. The poller recognizes READY accounts with delivered JSON and matching known references. A pending error without data is retried. |
 | Missing or expired credential | Issue a fresh credential and check that the verifier has the matching public key. |
 | Missing income evidence | Use the synthetic comparison to demonstrate all five rules. Do not relabel ambiguous credits. |
-
-## Team
-
-Aditya S covers AA integration and the backend. Elamaran covers transaction processing and financial metrics. Rohhith G covers signing and verification. The team shares frontend, testing and documentation responsibilities.
