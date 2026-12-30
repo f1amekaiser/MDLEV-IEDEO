@@ -72,7 +72,7 @@ def create_fi_session(
             "from": data_range["from"],
             "to": data_range["to"],
         },
-        "format": "json",
+        "format": os.getenv("SETU_DATA_FORMAT", "json").lower(),
     }
 
     headers = _build_headers(token=token, product_id=product_id)
