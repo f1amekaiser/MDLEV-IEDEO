@@ -25,7 +25,7 @@ async function verify(test=false){
  const unit=['minimum_income','minimum_balance'].includes(name)?'₹':'';
  put(col,'small',rule.operator+' '+unit+rule.threshold.toLocaleString('en-IN')+(name==='emi_ratio'?'%':''));
  put(row,'b',rule.result.replaceAll('_',' '),'tag '+rule.result)}
- $('demo').textContent='Threshold simulation · '+(labels[d.predicate]||'Unavailable')+' · '+d.result.replaceAll('_',' ')+'. Signed result only. No cryptographic ZK proof.';
+ $('demo').textContent=(d.cryptographic_proof?'Groth16 ZK verified ('+(d.proof_scope||'demo')+')':'Threshold simulation')+' · '+(labels[d.predicate]||'Unavailable')+' · '+d.result.replaceAll('_',' ')+(d.public_signals?' · Public signals: ['+d.public_signals.join(', ')+']':'. Signed result only.');
  $('compare').textContent=Object.keys(v.claims).length+' policy checks, 0 transaction rows and 0 exact borrower amounts disclosed.';
  for(const [date,event] of v.events){let row=put($('events'),'div','');put(row,'small',date);put(row,'span',event.replaceAll('_',' '))}
  }catch(e){if(seq===revision)reset(e.message,'bad')}}

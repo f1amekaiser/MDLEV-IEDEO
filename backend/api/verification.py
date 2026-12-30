@@ -50,17 +50,21 @@ def threshold(credential: dict, application: str, policy: str):
     zk_dir = Path(__file__).resolve().parents[2] / "crypto_zk"
     vkey, pub, proof = zk_dir / "verification_key.json", zk_dir / "public.json", zk_dir / "proof.json"
     if vkey.exists() and pub.exists() and proof.exists():
-        res = subprocess.run(
-            ["snarkjs", "groth16", "verify", str(vkey), str(pub), str(proof)],
-            capture_output=True, text=True
-        )
-        zk_valid = res.returncode == 0 and "OK!" in res.stdout
-        return {
-            **demo,
-            "consistent": consistent,
-            "cryptographic_proof": zk_valid,
-            "proof_system": "groth16",
-            "public_signals": json.loads(pub.read_text(encoding="utf8")),
-        }
+        try:
+            res = subprocess.run(
+                ["snarkjs", "groth16", "verify", str(vkey), str(pub), str(proof)],
+                capture_output=True, text=True, timeout=15
+            )
+            zk_valid = res.returncode == 0 and "OK!" in res.stdout
+            return {
+                **demo,
+                "consistent": consistent,
+                "cryptographic_proof": zk_valid,
+                "proof_system": "groth16",
+                "proof_scope": "static_demo",
+                "public_signals": json.loads(pub.read_text(encoding="utf8")),
+            }
+        except (FileNotFoundError, subprocess.TimeoutExpired, OSError, ValueError):
+            pass
 
     return {**demo, "consistent": consistent, "cryptographic_proof": False}

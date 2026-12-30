@@ -115,7 +115,7 @@ For a terminal-only live run use `.\venv\Scripts\python.exe -m backend.pipeline 
 | POST /flow/share | Release the signed credential after borrower confirmation |
 | GET /credential | Latest valid CLI credential |
 | POST /verify/attestation | Check signed JSON with expected application and policy query parameters |
-| POST /verify/zk | Check consistency of the signed simulation, always reporting cryptographic_proof=false |
+| POST /verify/zk | Check consistency of the signed claim and run `snarkjs groth16 verify` against `crypto_zk/` proof artifacts when `snarkjs` is installed (`proof_scope: "static_demo"`, falls back to `cryptographic_proof=false`) |
 
 Browser POSTs under /flow require same-origin requests and the X-MDLEV browser header. No endpoint serves a raw statement.
 

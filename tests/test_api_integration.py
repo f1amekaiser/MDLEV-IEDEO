@@ -73,4 +73,7 @@ class BrowserContract(unittest.TestCase):
         self.assertTrue(verified["valid"])
         self.assertIn("raw_cache_cleared", [event for _, event in verified["events"]])
         self.assertFalse(post("/verify/attestation" + query, dict(credential, claims={}))["valid"])
-        self.assertFalse(post("/verify/zk" + query, credential)["cryptographic_proof"])
+        zk_resp = post("/verify/zk" + query, credential)
+        self.assertIsInstance(zk_resp["cryptographic_proof"], bool)
+        if zk_resp["cryptographic_proof"]:
+            self.assertEqual(zk_resp["proof_system"], "groth16")
