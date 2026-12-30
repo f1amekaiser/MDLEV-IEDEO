@@ -77,3 +77,4 @@ class BrowserContract(unittest.TestCase):
         self.assertIsInstance(zk_resp["cryptographic_proof"], bool)
         if zk_resp["cryptographic_proof"]:
             self.assertEqual(zk_resp["proof_system"], "groth16")
+            self.assertEqual(zk_resp["proof_scope"], "static_demo")

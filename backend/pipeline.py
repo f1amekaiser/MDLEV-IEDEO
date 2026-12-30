@@ -378,7 +378,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--verify-zk",
         action="store_true",
-        help="Unavailable in simulation mode. Real Groth16 verification is not implemented.",
+        help="Use POST /verify/zk (runs snarkjs groth16 verify on static demo artifacts when available).",
     )
     parser.add_argument(
         "--keep-raw",
