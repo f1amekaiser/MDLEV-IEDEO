@@ -1,13 +1,3 @@
-<<<<<<< HEAD
-node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
-!.env.example
-=======
 __pycache__/
 *.py[cod]
 
@@ -18,19 +8,43 @@ ENV/
 
 .env
 .env.*
+!.env.example
 
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
 account_availability.json
+account_availability.json.enc
 consent_response.json
+consent_response.json.enc
 consent_status.json
+consent_status.json.enc
 session_response.json
+session_response.json.enc
 financial_data.json
+financial_data.json.enc
+eligibility_analysis.json
+eligibility_analysis.json.enc
+data_minimization_log.jsonl
 setu_webhooks.jsonl
+setu_webhooks.jsonl.enc
+*.enc
+*.key
 
 .vscode/
 .DS_Store
 Thumbs.db
->>>>>>> 26d33957d5d144dd5d7bbc2d69c037901cfaf3fc
+
+.local-archive/
+frontend/node_modules/
+frontend/dist/
+
+mdlev.sqlite3*
+issuer.pub
+signed_attestation.json
+.issuer.enc
+demo-credential.json
+*.sqlite3*
+*.pub
+/runtime/

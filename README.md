@@ -1,188 +1,143 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# MDLEV · Minimal-Disclosure Loan Eligibility Verification
 
-# Run and deploy your AI Studio app
+MDLEV lets a borrower approve a Setu sandbox request and share signed answers to five lender questions. A lender can check the signature, application, policy and expiry without receiving a bank statement. Use sandbox accounts or synthetic fixtures only.
 
-This contains everything you need to run your app locally.
+## Run the demo
 
-View your app in AI Studio: https://ai.studio/apps/784cd40f-b2ce-4a29-9f68-700d7b017444
+**Already configured on Windows?** Start Docker Desktop, double-click [Start MDLEV.cmd](Start%20MDLEV.cmd) and leave the server window open. Go to [Borrower application](http://127.0.0.1:8001/apply). The [lender desk](http://127.0.0.1:8001/) and [API reference](http://127.0.0.1:8001/docs) run on the same server. No Node build is needed.
 
-## Run Locally
+1. Enter a sandbox mobile number, choose a policy and click **Find aggregators**.
+2. Select an available AA, for example `dashboard-aa-preprod`, and choose **Create consent request**.
+3. Open the hosted approval link. Choose **Setu FIP 2**, an available aggregator such as Saafe, and a sandbox savings account. Use test credentials only on the hosted page. Review the purpose, dates and frequency before approving.
+4. Return to the original tab even if the provider redirects the other tab elsewhere. Keep the original tab open for automatic polling, retrieval and processing. A refresh in that tab resumes the flow.
+5. Choose **Share and verify on lender desk**. Check that the application ID matches. Inspect the five predicates, disclosure comparison and audit history. **Test a modified copy** should reject it. **Verify signature** restores the original result.
+6. For a new run choose **Borrower application** and **Start over**. This clears the tab's flow and shared credential. It does not revoke Setu consent.
 
-**Prerequisites:**  Node.js
+The signature establishes who issued the claims. It does not establish loan approval. An unclassified deposit does not count as salary. When the evidence is inadequate, the affected checks show **INSUFFICIENT DATA**.
 
+## First installation
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-=======
-# Setu Account Aggregator Data Flow Sample
+Use Python 3.11 or newer, Git and Docker Desktop with Linux containers. Run PowerShell commands from the repository root. On systems without the Windows Python launcher, substitute the path to your Python interpreter for `py`.
 
-This repository contains small Python samples for exercising Setu Account
-Aggregator APIs: access-token generation, account availability, consent, FI
-data-fetch sessions, and webhook notifications.
+```powershell
+py -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\venv\Scripts\python.exe -m backend.pipeline --generate-key
+```
 
-The scripts use the Setu production endpoint for access-token generation and
-the Setu FI sandbox endpoints for account, consent, and FI data operations.
-Use sandbox credentials and approved test data only.
+Put the generated key in `DATA_ENCRYPTION_KEY` in your private `.env` on first installation. Preserve an existing key. The sandbox also requires `SETU_CLIENT_ID`, `SETU_CLIENT_SECRET` and `SETU_PRODUCT_INSTANCE_ID`. The browser asks for the mobile number. `CUSTOMER_MOBILE` and `SETU_VUA` are optional CLI settings. Leave the VUA blank for interactive discovery. Keep PINs, OTPs and private approval links out of the repository.
 
-## Project status
+```powershell
+docker compose up -d redis
+.\venv\Scripts\python.exe -m crypto_zk.attestation
+```
 
-The complete sample flow is implemented:
+Provision once. This generates the encrypted issuer key and verifier public key in `runtime/keys/`. Protect the public key from replacement and keep the private key and encryption secret private. The command refuses to overwrite existing keys. For an older installation, move the original `.issuer.enc` and `issuer.pub` together into that directory before starting. Preserve the original filenames and encryption key.
 
-| Script | Purpose |
+Start with the Windows launcher or run the following after Redis starts.
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn backend.app:app --host 127.0.0.1 --port 8001 --no-access-log
+```
+
+Stop the server with Ctrl+C and the cache with `docker compose stop redis`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B[Borrower] -->|Consent| AA[Account Aggregator]
+    F[Setu FIP 2 • Financial Information Provider] --> AA
+    AA --> I[MDLEV • Sandbox Financial Information User]
+    I --> R[Encrypted Redis cache]
+    R --> E[Metrics and policy checks]
+    E --> S[Ed25519 issuer]
+    S -->|Borrower shares predicates| L[Lender verifier]
+    I --> A[(SQLite audit)]
+    E --> A
+    L --> A
+```
+
+| Location | Responsibility |
 | --- | --- |
-| `get_token.py` | Generate a client-credentials access token |
-| `test.py` | Check account availability for a mobile number |
-| `test_consent.py` | Create a consent and print its approval URL |
-| `consent_check.py` | Read a consent ID and check its status |
-| `fetch_data.py` | Create or poll an FI data-fetch session |
-| `callback.py` | Run a FastAPI webhook listener and log notifications |
+| [backend/app.py](backend/app.py) and [api](backend/api/) | FastAPI, browser flow, lender verification and optional standalone webhook |
+| [backend/setu](backend/setu/) | Authentication, availability, consent and FI sessions |
+| [backend/eligibility](backend/eligibility/) | JSON/XML processing, metrics and configurable policies |
+| [backend/storage](backend/storage/) | AES-GCM, Redis, SQLite and minimization events |
+| [workflow.py](backend/workflow.py) and [pipeline.py](backend/pipeline.py) | Shared processing and signing, optional CLI orchestration |
+| [crypto_zk](crypto_zk/) | Issuer and verifier functions, separate circuit and example files |
+| [frontend](frontend/) | Borrower and lender pages with local JS and CSS |
+| [config](config/) and [tests](tests/) | Sample policy, synthetic fixtures and regression tests |
+| [docs](docs/) | Project reference material |
+| `runtime/` | Private local keys, database, CLI sessions, reports and credentials. Git ignores this directory. |
 
-These scripts are interactive command-line examples. There is no test suite or
-packaged application entry point yet.
+## Policy and evidence
 
-## Requirements
+The default policy is `standard_salaried`. The other presets are `conservative_bank` and `flexible_micro`. The CLI also accepts [custom rules](config/sample_lender_rules.json). Give changed rules a distinct versioned policy name. The verifier checks the supplied application and policy name. Review the signed operators and thresholds too.
 
-- Python 3.9 or newer
-- Setu API credentials, including a product instance ID
-- A sandbox VUA (Virtual User Address) for the consent flow
+| Check | Calculation | Standard policy |
+| --- | --- | --- |
+| Monthly income | Identified income credits divided by observed months | ≥ ₹25,000 |
+| Income regularity | 100 × (1 − capped coefficient of variation of monthly income), at least two months | ≥ 65 |
+| EMI ratio | Average monthly EMI divided by average monthly income, as a percentage | < 40% |
+| Bounced payments | Deduplicated NSF, cheque and failed debit events | ≤ 2 |
+| Minimum balance | Lowest available balance from ledger evidence or available balance fallback | ≥ ₹5,000 |
 
-## Setup (Windows PowerShell)
+The signed result includes enabled rule predicates, outcomes, an application reference, policy, source, issuer and 24-hour validity. The threshold demonstration is a **simulation**. It checks a signed predicate. It does not generate a cryptographic zero-knowledge proof. Historical Circom and proof examples are outside the live path.
 
-From this directory, create and activate a virtual environment and install the
-dependencies:
+## Synthetic disclosure comparison
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
-
-Create a `.env` file in the project directory:
-
-```dotenv
-SETU_CLIENT_ID=your_client_id
-SETU_CLIENT_SECRET=your_client_secret
-SETU_ACCESS_TOKEN=your_access_token
-SETU_PRODUCT_INSTANCE_ID=your_product_instance_id
-```
-
-Run `python get_token.py` to request an access token with the client ID and
-secret. Copy a returned `access_token` into `SETU_ACCESS_TOKEN` manually; the
-script does not update `.env`.
-
-Keep `.env` private. The file and generated API JSON responses are ignored by
-Git.
-
-## Run the sample flow
-
-Run each command from the project directory so the scripts can find `.env` and
-their JSON input/output files.
-
-1. **Get an access token**
-
-   ```powershell
-   python get_token.py
-   ```
-
-   This calls `https://orgservice-prod.setu.co/v1/users/login` and prints the
-   response.
-
-2. **Check account availability** (optional)
-
-   ```powershell
-   python test.py
-   ```
-
-   Enter a sandbox mobile number. The response is saved to
-   `account_availability.json`.
-
-3. **Create a consent request**
-
-   ```powershell
-   python test_consent.py
-   ```
-
-   The sample uses `9999999999@dashboard-aa-preprod` as its VUA and has a fixed
-   data range in `test_consent.py`. Replace both with values appropriate for
-   your sandbox account when needed. Complete the customer approval step using
-   the returned consent URL. The response is saved to
-   `consent_response.json`.
-
-4. **Check the consent state**
-
-   ```powershell
-   python consent_check.py
-   ```
-
-   This saves the latest response to `consent_status.json`. Continue only when
-   the consent status is `ACTIVE`.
-
-5. **Create an FI data-fetch session**
-
-   ```powershell
-   python fetch_data.py
-   ```
-
-   Select `1`. The data range comes from the consent response. A successful
-   `201` response is saved to `session_response.json`.
-
-6. **Check the session and retrieve data**
-
-   Run `python fetch_data.py` again and select `2`. If the session is still
-   `PENDING`, run this step again later. A `COMPLETED` or `PARTIAL` response is
-   saved to `financial_data.json`.
-
-`consent_check.py` and `fetch_data.py` use the same `https://fiu-sandbox.setu.co`
-base URL as the account-availability and consent scripts. Do not mix sandbox
-data with UAT or production credentials.
-
-## Webhook listener
-
-To run the local callback example:
+This works without Setu credentials after local key provisioning and Redis startup.
 
 ```powershell
-python callback.py
+.\venv\Scripts\python.exe -m backend.pipeline --from-file tests/fixtures/regular_salaried.json --rules config/sample_lender_rules.json
 ```
 
-Or use Uvicorn for reload mode:
+Compare [the synthetic statement](tests/fixtures/regular_salaried.json) on the FIU side with `runtime/credentials/signed_attestation.json` using **Open credential** on the lender desk. The lender receives predicates without transaction rows, descriptions, account identifiers or exact borrower amounts. Change the expected policy to check rejection. **Load latest** prefers the tab's browser credential. A tab with a pending browser application will not silently load an unrelated CLI result. With no browser flow the dashboard can load the default CLI credential.
 
-```powershell
-uvicorn callback:app --reload --host 127.0.0.1 --port 8000
-```
+For a terminal-only live run use `.\venv\Scripts\python.exe -m backend.pipeline --check-availability --profile standard_salaried`. Resume an existing CLI session with `.\venv\Scripts\python.exe -m backend.setu.financial_fetch`, option 2. Resume rechecks consent and uses the standard policy. Browser sessions are separate.
 
-The listener exposes:
+## Storage and privacy boundaries
 
-- `GET /` - returns a running-status response.
-- `POST /` - accepts Setu consent and FI-session notifications, prints a
-  summary, and appends the complete payload to `setu_webhooks.jsonl`.
+- Browser flow metadata is encrypted in Redis and expires 20 minutes after its last write. The original browser tab holds an opaque handle and, after sharing, the signed credential. Browser applications do not overwrite CLI reports.
+- The statement cache uses AES-256-GCM and a random authenticated key name. Redis sets a **300-second TTL** atomically with the write. Processing clears the entry in a finally block. Compose uses loopback port 16379, disables snapshots and append-only persistence and mounts temporary storage. Processing fails if Redis is unavailable.
+- The CLI stores encrypted metadata under `runtime/sessions/`, an encrypted internal report under `runtime/reports/` and signed JSON under `runtime/credentials/`. Keep raw local inputs and reports private. `--keep-raw` does not extend Redis retention. The TTL does not apply to pre-existing files.
+- SQLite stores minimized events in `runtime/database/mdlev.sqlite3`. The dashboard shows the last 15 matching events. The optional webhook server runs separately with `python -m backend.api.callback` and requires a webhook secret or API key. Polling works independently.
+- This single-machine demo assumes trusted local access. It has no production user authentication, credential revocation service or automated retirement of persistent reports and audit records. An observed consent revocation does not revoke an already issued credential. Use synthetic data only.
 
-The local server does not automatically register or receive remote callbacks.
-Configure and expose a public callback URL separately.
+## API and tests
 
-## Generated files
-
-| File | Produced by |
+| Route | Purpose |
 | --- | --- |
-| `account_availability.json` | `test.py` |
-| `consent_response.json` | `test_consent.py` |
-| `consent_status.json` | `consent_check.py` |
-| `session_response.json` | `fetch_data.py`, create-session option |
-| `financial_data.json` | `fetch_data.py`, when the session is completed or partial |
-| `setu_webhooks.jsonl` | `callback.py` |
+| POST /flow/discover | Mobile and preset policy to available AAs and a flow handle |
+| POST /flow/step | Handle and optional choice index to advance the application |
+| POST /flow/share | Release the signed credential after borrower confirmation |
+| GET /credential | Latest valid CLI credential |
+| POST /verify/attestation | Check signed JSON with expected application and policy query parameters |
+| POST /verify/zk | Check consistency of the signed simulation, always reporting cryptographic_proof=false |
 
-These files can contain provider and personally identifiable test data. They
-are excluded from Git and should not be committed.
+Browser POSTs under /flow require same-origin requests and the X-MDLEV browser header. No endpoint serves a raw statement.
 
-## Notes
+```powershell
+docker compose up -d redis
+$env:MDLEV_TEST_REDIS='1'
+.\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\venv\Scripts\python.exe -m pip check
+```
 
-- The scripts make real HTTP requests. Use sandbox credentials and
-  provider-approved test identifiers only.
-- The repository does not contain automated tests or CI configuration.
-- Credentials and generated response files are ignored by `.gitignore`.
->>>>>>> 26d33957d5d144dd5d7bbc2d69c037901cfaf3fc
+Tests use fixtures and mock Setu. Without the flag, integration tests requiring Redis are skipped. A fresh live approval is a separate manual check.
+
+## Troubleshooting
+
+| Symptom | Action |
+| --- | --- |
+| Redis unavailable | Check Docker Desktop and `docker compose ps`. Confirm REDIS_URL matches the loopback port. |
+| No accounts or InteropUnavailable | Check sandbox credentials and mobile, then try an available AA or retry later. |
+| Provider says PENDING | Keep the borrower tab open. The poller recognizes READY accounts with delivered JSON and matching known references. A pending error without data is retried. |
+| Missing or expired credential | Issue a fresh credential and check that the verifier has the matching public key. |
+| Missing income evidence | Use the synthetic comparison to demonstrate all five rules. Do not relabel ambiguous credits. |
+
+## Team
+
+Aditya S covers AA integration and the backend. Elamaran covers transaction processing and financial metrics. Rohhith G covers signing and verification. The team shares frontend, testing and documentation responsibilities.

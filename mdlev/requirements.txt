@@ -1,5 +1,0 @@
-requests
-python-dotenv
-fastapi
-uvicorn[standard]
-pandas>=2.0.0

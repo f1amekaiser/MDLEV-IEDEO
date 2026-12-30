@@ -1,0 +1,39 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#172f35;font:16px/1.55 system-ui}
+header{background:#12353b;color:white}
+nav,main{max-width:980px;margin:auto;padding:22px 26px}
+nav{display:flex;align-items:center;justify-content:space-between}
+nav strong{letter-spacing:2px;font-size:20px}
+nav a{color:#cef2e4}
+main{padding-top:48px}
+h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.5px;line-height:1.15;margin:10px 0}
+p{color:#526970;margin:8px 0 22px}
+small{color:#176759;font-weight:700;letter-spacing:1px}
+section{display:grid;grid-template-columns:1fr 2fr;gap:22px;margin-top:32px}
+article{padding:28px;background:white;border-radius:16px;border:1px solid #dbe4e0}
+h2{margin:0 0 14px;font-size:22px}
+input,select,button,.go{padding:13px 14px;width:100%;font:inherit;border:1px solid #b4c8c4;border-radius:8px;background:white;color:inherit}
+label{display:block;font-weight:600;margin-bottom:18px}
+input,select{margin-top:7px;font-weight:400}
+button,.go{cursor:pointer;font-weight:600;text-align:center}
+button:hover,.go:hover{filter:brightness(.94)}
+.go{display:block;background:#10695b;color:white;border:0;text-decoration:none;margin:10px 0}
+button:disabled{opacity:.55}
+ol{padding:0;list-style:none;margin:0 0 24px}
+li{display:flex;align-items:center;padding:12px;color:#587074;gap:12px;border-radius:10px}
+li span{border:1px solid #abbfba;width:30px;height:30px;display:grid;place-items:center;border-radius:50%}
+li.current{background:#dcefe7;font-weight:700;color:#135746}
+.current span,.done span{background:#156858;color:white;border:none}
+aside p,#notice{font-size:14px}
+#notice{margin:14px 0 0}
+#notice.error{color:#a33221}
+.link{color:#10695b;background:transparent;border:none;text-decoration:underline;font-size:14px}
+code{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:680px){section{grid-template-columns:1fr;gap:0}
+aside p{display:none}
+ol{display:flex;justify-content:space-between;margin:0 0 14px}
+li{font-size:12px;flex-direction:column;gap:4px;padding:6px}
+main{padding:24px 16px}
+article{padding:20px}
+}
