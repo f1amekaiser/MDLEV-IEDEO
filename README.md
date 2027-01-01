@@ -8,6 +8,15 @@ MDLEV lets a borrower approve a Setu sandbox request and share signed answers to
 
 On first setup or when upgrading, run `python -m backend.auth` in the project virtual environment once. Save the two generated passwords privately. Only salted hashes are stored in `runtime/keys/accounts.json`. Sessions expire after one hour. Use separate browser profiles for concurrent roles or sign out between roles.
 
+### Test credentials (demo)
+
+Use these credentials for the local demo environment (or regenerate them with `python -m backend.auth`):
+
+| Role | Username | Password |
+| --- | --- | --- |
+| Borrower | `borrower` | `-NC6Vkc6OIZuouuu` |
+| Lender | `verifier` | `mKs7SsROgyyV6IuT` |
+
 For custom checks, sign in as **verifier**, open **Create lending policy**, name it and fill in one or more thresholds. Blank fields disable checks. Publish and sign out. Use a new name for revisions.
 
 1. Sign in as **borrower**. Enter a sandbox mobile number, choose a policy and click **Find aggregators**.
