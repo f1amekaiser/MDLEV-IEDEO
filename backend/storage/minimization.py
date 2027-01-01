@@ -21,16 +21,6 @@ try:
 except ImportError:
     DEFAULT_AUDIT_LOG_FILE = Path("runtime/audit.db")
 
-SHARED_METRIC_FIELDS: List[str] = [
-    "average_monthly_income",
-    "income_consistency",
-    "emi_to_income_ratio",
-    "nsf_count",
-    "lowest_account_balance",
-    "lender_rule_results",
-    "overall_suitability",
-]
-
 STRIPPED_RAW_FIELDS: List[str] = [
     "raw_transactions",
     "transaction_narrations",
@@ -70,7 +60,7 @@ def build_minimization_event(
         "event_type": event_type,
         "source_ref": _opaque_file_ref(source_path),
         "output_ref": _opaque_file_ref(output_path),
-        "fields_shared": SHARED_METRIC_FIELDS if event_type == "output_minimized" else [],
+        "fields_shared": [],
         "fields_stripped": STRIPPED_RAW_FIELDS if event_type == "output_minimized" else [],
     }
     if analysis_status is not None:

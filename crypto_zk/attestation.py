@@ -46,7 +46,7 @@ def create_signed_attestation(result, *, application=None, source="local", outpu
     body = dict(issuer="MDLEV sandbox", application=application or uuid4().hex, source=source,
                 issued=now, expires=now + 86400, policy=result["lender_profile"]["profile_name"],
                 claims=claims)
-    # Iedeo permits simulation. This is a signed predicate, not a cryptographic range proof.
+    from crypto_zk import live
     values = {"minimum_balance": result["metrics"].get("lowest_account_balance"),
               "minimum_income": result["metrics"].get("average_monthly_income")}
     predicate = next((k for k in values if k in claims and values[k] is not None), None)
@@ -56,8 +56,11 @@ def create_signed_attestation(result, *, application=None, source="local", outpu
             raise ValueError("Inconsistent threshold result")
     else:
         expected = "INSUFFICIENT_DATA"
-    body["threshold_demo"] = dict(mode="simulation", predicate=predicate,
+    body["threshold_demo"] = dict(mode="signed_only", predicate=predicate,
                                   result=expected)
+    if predicate and live.KEY.exists() and isinstance(claims[predicate]["threshold"], int):
+        proof = live.generate(body, predicate, values[predicate])
+        body["threshold_demo"].update(mode="groth16", **proof)
     key = Ed25519PrivateKey.from_private_bytes(base64.b64decode(read_encrypted_json(PRIVATE)))
     att = dict(body, signature_b64=base64.b64encode(key.sign(canonical_bytes(body))).decode())
     if not verify_signed_attestation(att):

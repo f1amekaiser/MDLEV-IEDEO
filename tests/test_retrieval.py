@@ -16,6 +16,18 @@ def response(code, body):
 
 
 class RetrievalTests(unittest.TestCase):
+    @patch("backend.setu.financial_fetch.requests.get")
+    def test_pending_envelope_ready_xml_account(self, get):
+        body = delivered()
+        entry = body["fips"][0]["accounts"][0]
+        entry["data"] = ('<Account linkRefNumber="ref"><Transactions>'
+                         '<Transaction amount="1"/></Transactions></Account>')
+        get.return_value = response(200, body)
+        result = poll_until_session_complete("session", product_id="product", token="test",
+                                             expected_refs={"ref"}, poll_interval=0, timeout_seconds=1)
+        self.assertIn("account", result["fips"][0]["accounts"][0]["data"])
+
+
     @patch("backend.setu.financial_fetch.write_encrypted_json")
     @patch("backend.setu.financial_fetch.requests.get")
     def test_pending_error_then_delivered(self, get, save):

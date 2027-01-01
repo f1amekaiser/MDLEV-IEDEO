@@ -37,3 +37,4 @@ li{font-size:12px;flex-direction:column;gap:4px;padding:6px}
 main{padding:24px 16px}
 article{padding:20px}
 }
+.compact{max-width:490px}#logout{width:auto;background:transparent;padding:6px 14px}

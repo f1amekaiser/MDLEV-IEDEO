@@ -1,6 +1,7 @@
 """Browser-driven Setu sandbox. Only the opaque flow handle leaves this service."""
 import json
 import os
+import re
 import secrets
 import time
 from pathlib import Path
@@ -17,7 +18,8 @@ from requests import RequestException
 from crypto_zk.attestation import verify_signed_attestation
 from backend.workflow import (evaluate, TERMINAL_CONSENT_FAILURES,
                               TERMINAL_SESSION_FAILURES, TERMINAL_SESSION_SUCCESS)
-from backend.eligibility.lender_rules import ILLUSTRATIVE_PRESETS
+from backend.policies import policies
+from backend.storage.repository import database
 from backend.setu.authentication import request_access_token
 from backend.setu.availability import check_account_availability, extract_available_vuas
 from backend.setu.consent import create_consent
@@ -45,10 +47,12 @@ def local(request: Request):
 class Lookup(BaseModel):
     mobile: str = Field(pattern=r"^[6-9][0-9]{9}$")
     policy: str
+    saafe: bool = False
 
 
 class Step(BaseModel):
     handle: str = Field(pattern=r"^[a-f0-9]{64}$")
+    recheck: bool = False
     choice: int | None = Field(None, ge=0)
 
 
@@ -67,18 +71,23 @@ def public(state):
         response["application"] = state["id"]
     if stage == "failed":
         response["message"] = state["message"]
+        if state.get("recheck"):
+            response["recheck"] = True
+            response["trace"] = state.get("trace")
     return response
 
 
 @router.post("/flow/discover", dependencies=[Depends(local)])
 def discover(data: Lookup):
-    if data.policy not in ILLUSTRATIVE_PRESETS:
+    if data.policy not in policies():
         raise HTTPException(400, "Choose a lender policy.")
     try:
         client = cache()
         client.ping()
         token = request_access_token() if os.getenv("SETU_CLIENT_SECRET") else os.getenv("SETU_ACCESS_TOKEN")
         options = extract_available_vuas(check_account_availability(data.mobile, token=token, output_path=None))
+        if data.saafe:
+            options = [dict(aa="Saafe AA (existing @saafe-interop)", vua=data.mobile+"@saafe-interop")]
         if not options:
             raise HTTPException(404, "No active aggregators found for this sandbox number.")
         handle = secrets.token_hex(32)
@@ -116,8 +125,16 @@ def advance(state, choice):
         active = check_consent_status(state["consent"], token=token, output_path=None)
         status = active["status"].upper()
         if status in TERMINAL_CONSENT_FAILURES:
-            audit(app, "consent_"+status.lower())
-            state.update(stage="failed", message="Consent "+status.lower()+". Start a new application.")
+            reason = active.get("error") or active.get("errorCode") or active.get("reason")
+            code = reason.get("code") if isinstance(reason, dict) else reason
+            safe = code if isinstance(code, str) and re.fullmatch(r"[A-Za-z_]{3,48}", code) else None
+            if status == "REJECTED":
+                trace = active.get("traceId")
+                state.update(recheck=True, trace=trace if isinstance(trace,str) and
+                             re.fullmatch(r"[A-Za-z0-9-]{8,100}",trace) else None)
+            audit(app, "consent_"+status.lower(), provider_code=safe)
+            state.update(stage="failed", message="Setu reported consent "+status.lower()+
+                         (" ("+safe+")" if safe else "")+". No financial data was requested.")
             return
         if status != "ACTIVE":
             state["next_poll"] = time.time()+4
@@ -145,7 +162,7 @@ def advance(state, choice):
         if payload.get("consentId") != state["consent"]:
             raise ValueError("Consent mismatch")
         audit(app, "financial_data_fetched")
-        result = evaluate(payload, state["policy"], app, "Setu sandbox", DB)
+        result = evaluate(payload, policies()[state["policy"]], app, "Setu sandbox", DB)
         if "attestation" not in result:
             raise ValueError("No usable financial data")
         state.update(stage="ready", credential=result["attestation"])
@@ -164,6 +181,10 @@ def step(data: Step):
             if not raw:
                 raise HTTPException(410, "This application expired. Start again.")
             state = decrypt_json(json.loads(raw), aad=name)
+            if data.recheck and state.get("recheck"):
+                state.update(stage="approval", next_poll=0)
+                for key in ("recheck", "message", "trace"):
+                    state.pop(key, None)
             if state["stage"] not in ("failed", "ready"):
                 try:
                     advance(state, data.choice)
@@ -173,7 +194,7 @@ def step(data: Step):
                     if "InteropUnavailable" in str(err):
                         message = "This aggregator cannot reach the bank. Choose another route."
                     state.update(stage="failed", message=message)
-                if state["stage"] in ("failed", "ready"):
+                if state["stage"] in ("failed", "ready") and not state.get("recheck"):
                     state = {k:state[k] for k in ("id","policy","stage","credential","message") if k in state}
                 store(client, name, state)
             return public(state)
@@ -193,5 +214,9 @@ def share(data: Step):
     state = decrypt_json(json.loads(raw), aad=name)
     if state["stage"] != "ready" or not verify_signed_attestation(state["credential"], state["id"]):
         raise HTTPException(409, "No valid credential for this application.")
-    audit(state["id"], "claims_disclosed", fields=list(state["credential"]["claims"]))
-    return state["credential"]
+    credential = state["credential"]
+    with database() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS inbox(application TEXT PRIMARY KEY, credential TEXT NOT NULL)")
+        db.execute("INSERT OR IGNORE INTO inbox VALUES (?,?)", (state["id"], json.dumps(credential)))
+    audit(state["id"], "claims_disclosed", fields_shared=list(credential["claims"]))
+    return {"shared": True, "application": state["id"]}

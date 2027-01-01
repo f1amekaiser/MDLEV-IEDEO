@@ -55,3 +55,4 @@ demo-credential.json
 *.r1cs
 *.sym
 crypto_zk/income_threshold_js/
+crypto_zk/node_modules/

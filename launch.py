@@ -6,13 +6,13 @@ import webbrowser
 import requests
 import uvicorn
 
-URL = "http://127.0.0.1:8001/apply"
+URL = "http://127.0.0.1:8001/login"
 
 
 def available():
     try:
         response = requests.get(URL, timeout=1, allow_redirects=False)
-        return response.ok and "MDLEV" in response.text and "Borrower" in response.text
+        return response.ok and "MDLEV" in response.text and "Sign in" in response.text
     except requests.RequestException:
         return False
 

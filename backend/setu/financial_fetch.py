@@ -66,13 +66,16 @@ def create_fi_session(
         consent_id = consent_id or current_consent["id"]
         data_range = data_range or original_consent["detail"]["dataRange"]
 
+    fmt = os.getenv("SETU_DATA_FORMAT", "json").strip().lower()
+    if fmt not in {"json", "xml"}:
+        raise ValueError("SETU_DATA_FORMAT must be json or xml")
     payload = {
         "consentId": consent_id,
         "dataRange": {
             "from": data_range["from"],
             "to": data_range["to"],
         },
-        "format": os.getenv("SETU_DATA_FORMAT", "json").lower(),
+        "format": fmt,
     }
 
     headers = _build_headers(token=token, product_id=product_id)
@@ -169,6 +172,20 @@ def fetch_fi_session_data(
         raise RuntimeError(f"FI session poll failed with HTTP {response.status_code}{err_code}.")
 
     result: Dict[str, Any] = response.json()
+    # Normalize XML account strings before the READY check and the shared analyzer.
+    for fip in result.get("fips") or []:
+        for entry in fip.get("accounts") or []:
+            raw = entry.get("data")
+            if isinstance(raw, str) and raw.lstrip().startswith("<"):
+                from backend.eligibility.transaction_processor import parse_rebit_xml_to_payload
+                from xml.etree.ElementTree import ParseError
+                try:
+                    accounts = parse_rebit_xml_to_payload(raw)["accounts"]
+                except ParseError as exc:
+                    raise ValueError("Malformed XML financial data") from exc
+                if len(accounts) != 1:
+                    raise ValueError("Expected one account per Setu XML envelope")
+                entry["data"] = {"account": accounts[0]}
     if result.get("id", session_id) != session_id:
         raise RuntimeError("Setu returned a different session")
     return result

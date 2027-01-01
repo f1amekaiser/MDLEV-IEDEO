@@ -1,13 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MDLEV • Lender desk</title>
 <link rel="stylesheet" href="/assets/css/lender.css">
-<header><nav><strong>◈ MDLEV</strong><a style="color:white" href="/apply">Borrower application &rarr;</a></nav></header>
-<main><h1>Verify eligibility claims</h1><p>Check a signed credential without requesting the borrower’s statement.</p>
+<header><nav><strong>◈ MDLEV</strong><button id="logout">Sign out</button></nav></header>
+<main><small>VERIFIER</small><h1>Verify eligibility claims</h1><p>Check a signed credential without requesting the borrower’s statement.</p>
+<details id="editor"><summary>Create lending policy</summary>
+<form id="rules"><p>Leave a check blank to skip it. Published rules are fixed. Use a new name for revisions.</p>
+<label>Policy name<input required name="profile_name" pattern="[A-Za-z][A-Za-z0-9 _\-]{1,47}" placeholder="Starter loan v1"></label>
+<div class="grid" id="thresholds"></div>
+<label>EMI limit<select name="emi_ratio_operator"><option value="&lt;">Strictly below</option><option value="&lt;=">At or below</option></select></label>
+<button type="reset">Reset</button> <button class="primary">Publish policy</button></form></details>
+<p id="notice" role="status"></p>
 <article><div class="row"><div><small>APPLICATION</small><br><code id="ref">No credential loaded</code></div><button id="load">Load latest</button><button id="upload">Open credential</button><input id="file" type="file" hidden accept=".json"></div>
-<hr><div class="row"><label>Expected policy &nbsp;<select id="policy"><option value="standard_salaried">Standard salaried</option><option value="conservative_bank">Conservative bank</option><option value="flexible_micro">Flexible micro</option><option value="__custom__">Custom policy...</option></select> <input id="customPolicy" type="text" placeholder="custom_policy_v1" hidden style="width:150px"></label><button class="primary" id="verify">Verify signature</button></div></article>
+<hr><div class="row"><label>Expected policy &nbsp;<select id="policy"></select></label><button class="primary" id="verify">Verify signature</button></div><p id="preview"></p></article>
 <div id="status" role="status">Loading signed credential…</div>
 <section id="results" hidden><div class="grid"><article><h2>Disclosed facts</h2><p>Amounts below are policy thresholds. Actual amounts stay private.</p><div id="facts"></div></article>
 <article><h2>Credential details</h2><small>Issuer and source</small><p id="source"></p><small>Expires</small><p id="expiry"></p><div id="demo"></div><hr><button id="tamper">Test a modified copy</button></article></div>
 <details open><summary>Disclosure comparison</summary><div class="grid"><div><h3>Full statement</h3><p>Would expose account identifiers, individual payment dates, descriptions, transaction amounts and balances.</p></div><div><h3>Current application</h3><p id="compare"></p></div></div></details>
-<details><summary>Audit history · UTC</summary><div id="events"></div></details></section></main>
-<script src="/assets/js/lender.js"></script></html>
+<details><summary>Audit history · UTC</summary><div id="events"></div></details></section><details><summary>Independent Groth16 example</summary><p>Static sample only. This does not verify a borrower.</p><button id="example">Check example</button> <output id="proof"></output></details></main>
+<script src="/assets/js/common.js"></script><script src="/assets/js/lender.js"></script></html>

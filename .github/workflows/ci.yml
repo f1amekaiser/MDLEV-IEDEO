@@ -15,5 +15,6 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt redis
       - env:
+          REDIS_URL: redis://127.0.0.1:6379/0
           MDLEV_TEST_REDIS: "1"
         run: python3 -m unittest discover -s tests -v

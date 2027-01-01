@@ -33,3 +33,4 @@ hr{border:0;border-top:1px solid #e6eceb;margin:20px 0}
 main,nav{padding:18px}
 article{padding:16px}
 }
+#rules label{display:block;margin:12px 0}#rules input,#rules select{display:block;width:100%;padding:10px;font:inherit;border:1px solid #aac0bc;border-radius:8px;margin-top:5px;box-sizing:border-box}summary{cursor:pointer}#notice{color:#19665a}
